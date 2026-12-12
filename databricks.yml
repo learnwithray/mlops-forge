@@ -1,0 +1,30 @@
+# databricks.yml
+# Databricks Asset Bundle definition.
+# The VS Code extension reads the targets below to know which workspace to talk to.
+bundle:
+  name: mlops-forge
+
+artifacts:
+  default:
+    type: whl
+    build: uv build --wheel
+    path: .
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-98ff96a6-dbf1.cloud.databricks.com/
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  sit:
+    workspace:
+      host: https://dbc-98ff96a6-dbf1.cloud.databricks.com/
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+
+  prd:
+    mode: production
+    workspace:
+      host: https://dbc-98ff96a6-dbf1.cloud.databricks.com/
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

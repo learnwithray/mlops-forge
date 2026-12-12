@@ -1,0 +1,73 @@
+[project]
+name = "mlops-forge"
+description = "Customer churn prediction: an end-to-end MLOps project on Databricks"
+readme = "README.md"
+requires-python = ">=3.12, <3.13"
+dynamic = ["version"]
+dependencies = [
+    "mlflow==3.1.1",
+    "numpy==1.26.4",
+    "pandas==2.3.0",
+    "pyarrow==17.0.0",
+    "scikit-learn==1.7.0",
+    "lightgbm==4.6.0",
+    "databricks-sdk==0.55.0",
+    "pydantic==2.11.7",
+    "pyyaml==6.0.2",
+    "loguru==0.7.3",
+]
+
+[project.optional-dependencies]
+# Local development against a Databricks workspace.
+# databricks-connect bundles its own PySpark client: never add `pyspark` here.
+dev = [
+    "databricks-connect>=16.4, <17",
+    "ipykernel>=6.29, <7",
+    "pre-commit>=4.1, <5",
+]
+# Unit tests in CI. Tests are pure pandas, so no Spark is needed.
+test = [
+    "pytest>=8.3, <9",
+    "pytest-cov>=6.0, <7",
+    "pre-commit>=4.1, <5",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/mlops_forge/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlops_forge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=mlops_forge --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplify
+    "ANN", # type annotations
+    "D",   # docstrings
+]
+ignore = ["D100", "D104", "D107", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+"notebooks/*" = ["D", "E402"]
+"scripts/*" = ["D"]
+
+[tool.ruff.format]
+docstring-code-format = true

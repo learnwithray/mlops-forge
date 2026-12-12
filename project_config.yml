@@ -1,0 +1,41 @@
+# project_config.yml
+# Environment-specific settings: same code, different Unity Catalog location.
+environments:
+  dev:
+    catalog: mlops_dev
+    schema_name: customer_churn
+  sit:
+    catalog: mlops_sit
+    schema_name: customer_churn
+  prd:
+    catalog: mlops_prd
+    schema_name: customer_churn
+
+# Shared settings
+experiment_name: /Shared/mlops-forge-churn
+
+id_column: customer_id
+target: churned
+
+num_features:
+  - tenure_months
+  - monthly_charges
+  - total_charges
+  - support_calls
+  - avg_monthly_gb
+
+cat_features:
+  - contract_type
+  - payment_method
+  - internet_service
+  - region
+  - has_tech_support
+  - is_senior
+
+model_params:
+  learning_rate: 0.05
+  n_estimators: 400
+  num_leaves: 31
+
+test_size: 0.2
+random_state: 42
